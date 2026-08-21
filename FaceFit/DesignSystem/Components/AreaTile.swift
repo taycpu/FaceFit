@@ -7,13 +7,11 @@ struct AreaTile: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 9) {
-                ZStack {
-                    Circle().fill(area.tint)
-                    Text(area.code)
-                        .font(Theme.mono(11, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.88))
-                }
-                .frame(width: 42, height: 42)
+                Image(area.icon)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 42, height: 42)
+                    .clipShape(Circle())
 
                 Text(area.name)
                     .font(Theme.sans(12.5, weight: .medium))

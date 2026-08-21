@@ -8,13 +8,11 @@ struct RoutineCard: View {
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 0) {
-                ZStack {
-                    Circle().fill(info.tint)
-                    Text(info.code)
-                        .font(Theme.mono(11, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.92))
-                }
-                .frame(width: 44, height: 44)
+                Image(info.image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 44, height: 44)
+                    .clipShape(Circle())
 
                 Spacer(minLength: 0)
 
@@ -54,13 +52,11 @@ struct RoutineRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 13) {
-                ZStack {
-                    Circle().fill(info.tint)
-                    Text(info.code)
-                        .font(Theme.mono(10, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.92))
-                }
-                .frame(width: 40, height: 40)
+                Image(info.image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 40, height: 40)
+                    .clipShape(Circle())
 
                 VStack(alignment: .leading, spacing: 5) {
                     Text(info.name)

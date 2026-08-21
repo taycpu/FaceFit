@@ -14,13 +14,11 @@ struct CategoriesView: View {
                             store.openRoutine(category.id)
                         } label: {
                             VStack(spacing: 10) {
-                                ZStack {
-                                    Circle().fill(info.tint)
-                                    Text(info.code)
-                                        .font(Theme.mono(11, weight: .medium))
-                                        .foregroundStyle(.white.opacity(0.92))
-                                }
-                                .frame(width: 48, height: 48)
+                                Image(info.image)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 48, height: 48)
+                                    .clipShape(Circle())
 
                                 Text(category.name)
                                     .font(Theme.sans(13, weight: .bold))

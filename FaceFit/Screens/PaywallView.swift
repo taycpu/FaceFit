@@ -34,9 +34,13 @@ struct PaywallView: View {
                     .padding(.top, 12)
 
                 HStack(spacing: 10) {
-                    Circle().fill(Color(hex: "#5e3527")).frame(width: 74, height: 74)
-                    Circle().fill(Color(hex: "#d98f6f")).frame(width: 74, height: 74)
-                    Circle().fill(Color(hex: "#8a5a44")).frame(width: 74, height: 74)
+                    ForEach(["paywall-1", "paywall-2", "paywall-3"], id: \.self) { name in
+                        Image(name)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 74, height: 74)
+                            .clipShape(Circle())
+                    }
                 }
                 .frame(maxWidth: .infinity)
                 .padding(14)

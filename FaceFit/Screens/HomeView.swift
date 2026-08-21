@@ -58,7 +58,11 @@ struct HomeView: View {
 
                 Button(action: store.openPaywall) {
                     ZStack(alignment: .topTrailing) {
-                        Circle().fill(Color(hex: "#e0d0bd")).frame(width: 29, height: 29)
+                        Image("avatar-placeholder")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 29, height: 29)
+                            .clipShape(Circle())
                         Circle().fill(Color(hex: "#e0503f")).frame(width: 8, height: 8)
                             .overlay(Circle().stroke(Theme.background, lineWidth: 1.5))
                     }
@@ -83,7 +87,10 @@ struct HomeView: View {
                     .font(Theme.sans(27, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .padding(.top, 7)
-                circleCluster
+                Image("home-hero")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 290, alignment: .leading)
                     .padding(.top, 16)
             }
             .padding(.init(top: 20, leading: 20, bottom: 0, trailing: 20))
@@ -104,22 +111,6 @@ struct HomeView: View {
             .contentShape(RoundedRectangle(cornerRadius: 20))
         }
         .buttonStyle(.plain)
-    }
-
-    private var circleCluster: some View {
-        let sizes: [(CGFloat, Color, CGFloat)] = [
-            (36, Color(hex: "#7d5340"), 0), (46, Color(hex: "#d98f6f"), 10), (32, Color(hex: "#5e4034"), 0),
-            (52, Color(hex: "#e0c3a6"), 0), (34, Color(hex: "#8a4f45"), 12), (40, Color(hex: "#8a5a44"), 0),
-            (54, Color(hex: "#f0b8a4"), 0), (36, Color(hex: "#b4674c"), 8), (44, Color(hex: "#a97e8e"), 0),
-            (30, Color(hex: "#cbb8a4"), 10),
-        ]
-        return HStack(spacing: 9) {
-            ForEach(Array(sizes.enumerated()), id: \.offset) { _, item in
-                Circle().fill(item.1).frame(width: item.0, height: item.0).padding(.top, item.2)
-            }
-        }
-        .frame(width: 290, alignment: .leading)
-        .clipped()
     }
 
     private var searchEntry: some View {

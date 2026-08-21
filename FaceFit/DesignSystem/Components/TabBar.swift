@@ -40,57 +40,22 @@ struct TabBar: View {
 private enum TabGlyph {
     case home, library, explore, dashboard, categories
 
-    @ViewBuilder
-    func icon(color: Color) -> some View {
+    private var asset: String {
         switch self {
-        case .home:
-            VStack(spacing: 0) {
-                Triangle().fill(color).frame(width: 18, height: 7)
-                Rectangle().fill(color).frame(width: 13, height: 9)
-            }
-        case .library:
-            BookmarkShape().fill(color).frame(width: 15, height: 19)
-        case .explore:
-            HStack(spacing: 2) {
-                Rectangle().fill(color).frame(width: 8, height: 8).rotationEffect(.degrees(45))
-                Rectangle().fill(color).frame(width: 13, height: 13).rotationEffect(.degrees(45))
-            }
-        case .dashboard:
-            HStack(alignment: .bottom, spacing: 3) {
-                RoundedRectangle(cornerRadius: 1).fill(color).frame(width: 5, height: 10)
-                RoundedRectangle(cornerRadius: 1).fill(color).frame(width: 5, height: 17)
-            }
-        case .categories:
-            let grid = [GridItem(.fixed(6), spacing: 4), GridItem(.fixed(6), spacing: 4)]
-            LazyVGrid(columns: grid, spacing: 4) {
-                ForEach(0..<4, id: \.self) { _ in
-                    Circle().fill(color).frame(width: 6, height: 6)
-                }
-            }
+        case .home: return "tab-home"
+        case .library: return "tab-library"
+        case .explore: return "tab-explore"
+        case .dashboard: return "tab-dashboard"
+        case .categories: return "tab-categories"
         }
     }
-}
 
-private struct Triangle: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        path.closeSubpath()
-        return path
-    }
-}
-
-private struct BookmarkShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY - rect.height * 0.3))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        path.closeSubpath()
-        return path
+    func icon(color: Color) -> some View {
+        Image(asset)
+            .resizable()
+            .renderingMode(.template)
+            .scaledToFit()
+            .frame(width: 19, height: 19)
+            .foregroundStyle(color)
     }
 }

@@ -5,6 +5,9 @@ struct Area: Identifiable, Equatable {
     let name: String
     let code: String
     let tint: Color
+
+    var icon: String { "area-\(id)" }
+    var exerciseImage: String { "exercise-\(id)" }
 }
 
 enum Areas {

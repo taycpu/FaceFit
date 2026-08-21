@@ -21,8 +21,7 @@ struct RoutineCardInfo: Identifiable {
     let id: String
     let name: String
     let minutesLabel: String
-    let tint: Color
-    let code: String
+    let image: String
 }
 
 import SwiftUI
@@ -112,6 +111,7 @@ enum RoutineCatalog {
     static func card(for id: String) -> RoutineCardInfo {
         let r = routine(for: id)
         let a = Areas.area(r.area)
-        return RoutineCardInfo(id: id, name: r.name, minutesLabel: "\(r.minutes) MINUTES", tint: a.tint, code: a.code)
+        let image = featured[id] != nil ? "routine-\(id)" : a.icon
+        return RoutineCardInfo(id: id, name: r.name, minutesLabel: "\(r.minutes) MINUTES", image: image)
     }
 }

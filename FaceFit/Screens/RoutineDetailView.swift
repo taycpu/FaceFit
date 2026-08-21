@@ -81,11 +81,11 @@ struct RoutineDetailView: View {
         let area = Areas.area(exercise.area)
         return HStack(spacing: 12) {
             ZStack(alignment: .topTrailing) {
-                ZStack {
-                    Circle().fill(area.tint)
-                    Text(area.code).font(Theme.mono(9, weight: .medium)).foregroundStyle(.white.opacity(0.92))
-                }
-                .frame(width: 34, height: 34)
+                Image(area.exerciseImage)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 34, height: 34)
+                    .clipShape(Circle())
 
                 ZStack {
                     Circle().fill(Theme.selectedChip).overlay(Circle().stroke(Theme.background, lineWidth: 2))
