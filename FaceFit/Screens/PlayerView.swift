@@ -44,6 +44,8 @@ struct PlayerView: View {
         }
         .padding(.top, 52)
         .background(Theme.background)
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 
     private var header: some View {
@@ -67,7 +69,7 @@ struct PlayerView: View {
         let dur = currentExercise?.baseDuration ?? 1
         let effectiveDur = routine.map { store.duration(for: $0, exerciseIndex: store.stepIndex) } ?? dur
         let elapsed = effectiveDur > 0 ? min(1, max(0, 1 - Double(store.remaining) / Double(effectiveDur))) : 0
-        let tint = currentExercise.map { Areas.area($0.area).tint } ?? Color(hex: "#e0d0bd")
+        let image = currentExercise.map { Areas.area($0.area).exerciseImage } ?? "exercise-forehead"
 
         return ZStack {
             Circle()
@@ -84,13 +86,11 @@ struct PlayerView: View {
                 )
                 .rotationEffect(.degrees(-90))
 
-            Circle()
-                .fill(tint)
-                .padding(7)
-
-            Text("\(store.stepIndex + 1)")
-                .font(Theme.sans(74, weight: .bold))
-                .foregroundStyle(.white.opacity(0.92))
+            Image(image)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 248, height: 248)
+                .clipShape(Circle())
         }
         .frame(width: 262, height: 262)
     }

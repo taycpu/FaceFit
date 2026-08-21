@@ -37,7 +37,6 @@ enum Theme {
     static let text35 = textPrimary.opacity(0.35)
 
     static let accent = Color(hex: "#c96a4f")
-    static let dailyGoalMinutes = 5
 
     static let paywallGradient = LinearGradient(
         colors: [Color(hex: "#c4785a"), Color(hex: "#a45a3f"), Color(hex: "#7d3f2c")],

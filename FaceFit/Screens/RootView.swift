@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @StateObject private var store = AppStore()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -13,6 +14,14 @@ struct RootView: View {
         .background(Theme.background)
         .fullScreenCover(isPresented: $store.showPaywall) {
             PaywallView(store: store)
+        }
+        .fullScreenCover(isPresented: $store.showOnboarding) {
+            OnboardingView(store: store)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active, store.screen == .player {
+                store.playing = false
+            }
         }
     }
 

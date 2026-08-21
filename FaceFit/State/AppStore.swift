@@ -39,6 +39,7 @@ final class AppStore: ObservableObject {
     @Published var playing = true
 
     @Published var showPaywall = false
+    @Published var showOnboarding: Bool
     @Published var query = ""
     @Published var dashboardTab: DashboardTab = .stats
 
@@ -54,6 +55,7 @@ final class AppStore: ObservableObject {
         customDurations = persistence.loadDurations()
         history = persistence.loadHistory()
         sessionsDone = persistence.loadSessionsDone()
+        showOnboarding = !persistence.loadOnboardingDone()
 
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
@@ -105,8 +107,39 @@ final class AppStore: ObservableObject {
     }
 
     var glowPercent: Int { min(100, sessionsDone * 14) }
-    var streakLabel: String { sessionsDone > 0 ? "\(sessionsDone) days" : "\u{2013}" }
-    var minutesLabel: String { sessionsDone > 0 ? "\(sessionsDone * Theme.dailyGoalMinutes) min" : "\u{2013}" }
+
+    /// Consecutive days with at least one session, walking back from today.
+    /// A streak whose last session was yesterday still counts — today is not over.
+    static func streak(dates: [Date], calendar: Calendar = .current, today: Date = Date()) -> Int {
+        let days = Set(dates.map { calendar.startOfDay(for: $0) })
+        var day = calendar.startOfDay(for: today)
+        if !days.contains(day) {
+            guard let yesterday = calendar.date(byAdding: .day, value: -1, to: day),
+                  days.contains(yesterday) else { return 0 }
+            day = yesterday
+        }
+        var count = 0
+        while days.contains(day) {
+            count += 1
+            guard let prev = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            day = prev
+        }
+        return count
+    }
+
+    var streakLabel: String {
+        let streak = Self.streak(dates: history.map(\.date))
+        guard streak > 0 else { return "\u{2013}" }
+        return streak == 1 ? "1 day" : "\(streak) days"
+    }
+
+    var minutesLabel: String {
+        let calendar = Calendar.current
+        let total = history
+            .filter { calendar.isDate($0.date, equalTo: Date(), toGranularity: .weekOfYear) }
+            .reduce(0) { $0 + $1.minutes }
+        return total > 0 ? "\(total) min" : "\u{2013}"
+    }
 
     // MARK: - Navigation
 
@@ -137,6 +170,23 @@ final class AppStore: ObservableObject {
 
     func openPaywall() { showPaywall = true }
     func closePaywall() { showPaywall = false }
+
+    // MARK: - Onboarding
+
+    func completeOnboarding(goal: String?, focusAreas: [String]) {
+        if let goal { persistence.saveGoal(goal) }
+        if !focusAreas.isEmpty { persistence.saveFocusAreas(focusAreas) }
+        persistence.saveOnboardingDone(true)
+        showOnboarding = false
+    }
+
+    func enableReminder(at time: Date) {
+        let components = Calendar.current.dateComponents([.hour, .minute], from: time)
+        let hour = components.hour ?? 9
+        let minute = components.minute ?? 0
+        persistence.saveReminderTime(String(format: "%02d:%02d", hour, minute))
+        ReminderScheduler.requestAndSchedule(hour: hour, minute: minute)
+    }
 
     // MARK: - Favorites & durations
 
@@ -190,8 +240,9 @@ final class AppStore: ObservableObject {
     private func finish() {
         guard let routine = currentRoutine else { return }
         let area = Areas.area(routine.area)
+        let seconds = routine.exercises.indices.reduce(0) { $0 + duration(for: routine, exerciseIndex: $1) }
         let entry = HistoryEntry(
-            routineId: routine.id, name: routine.name, minutesLabel: "\(routine.minutes) min",
+            routineId: routine.id, name: routine.name, minutes: max(1, seconds / 60),
             area: area.id, code: area.code
         )
         history.insert(entry, at: 0)

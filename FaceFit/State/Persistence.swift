@@ -8,6 +8,10 @@ final class Persistence {
         static let durations = "customDurations"
         static let history = "history"
         static let sessionsDone = "sessionsDone"
+        static let onboardingDone = "onboardingDone"
+        static let goal = "goal"
+        static let focusAreas = "focusAreas"
+        static let reminderTime = "reminderTime"
     }
 
     func loadFavorites() -> Set<String> {
@@ -42,5 +46,25 @@ final class Persistence {
 
     func saveSessionsDone(_ count: Int) {
         defaults.set(count, forKey: Keys.sessionsDone)
+    }
+
+    func loadOnboardingDone() -> Bool {
+        defaults.bool(forKey: Keys.onboardingDone)
+    }
+
+    func saveOnboardingDone(_ done: Bool) {
+        defaults.set(done, forKey: Keys.onboardingDone)
+    }
+
+    func saveGoal(_ goal: String) {
+        defaults.set(goal, forKey: Keys.goal)
+    }
+
+    func saveFocusAreas(_ areas: [String]) {
+        defaults.set(areas, forKey: Keys.focusAreas)
+    }
+
+    func saveReminderTime(_ time: String) {
+        defaults.set(time, forKey: Keys.reminderTime)
     }
 }

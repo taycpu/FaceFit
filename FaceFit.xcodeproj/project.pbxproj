@@ -13,6 +13,8 @@
 		FACE00000000000000000008 /* HistoryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000007 /* HistoryEntry.swift */; };
 		FACE00000000000000000010 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000009 /* AppStore.swift */; };
 		FACE00000000000000000012 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000011 /* Persistence.swift */; };
+		FACE00000000000000000071 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000070 /* OnboardingView.swift */; };
+		FACE00000000000000000073 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000072 /* ReminderScheduler.swift */; };
 		FACE00000000000000000014 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000013 /* Theme.swift */; };
 		FACE00000000000000000016 /* SectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000015 /* SectionHeader.swift */; };
 		FACE00000000000000000018 /* AreaTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACE00000000000000000017 /* AreaTile.swift */; };
@@ -39,6 +41,8 @@
 		FACE00000000000000000007 /* HistoryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntry.swift; sourceTree = "<group>"; };
 		FACE00000000000000000009 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		FACE00000000000000000011 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		FACE00000000000000000070 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		FACE00000000000000000072 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
 		FACE00000000000000000013 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		FACE00000000000000000015 /* SectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeader.swift; sourceTree = "<group>"; };
 		FACE00000000000000000017 /* AreaTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AreaTile.swift; sourceTree = "<group>"; };
@@ -85,6 +89,7 @@
 			children = (
 				FACE00000000000000000009 /* AppStore.swift */,
 				FACE00000000000000000011 /* Persistence.swift */,
+				FACE00000000000000000072 /* ReminderScheduler.swift */,
 			);
 			path = State;
 			sourceTree = "<group>";
@@ -101,6 +106,7 @@
 				FACE00000000000000000037 /* AreaListView.swift */,
 				FACE00000000000000000039 /* RoutineDetailView.swift */,
 				FACE00000000000000000041 /* PlayerView.swift */,
+				FACE00000000000000000070 /* OnboardingView.swift */,
 				FACE00000000000000000043 /* PaywallView.swift */,
 			);
 			path = Screens;
@@ -226,6 +232,8 @@
 				FACE00000000000000000008 /* HistoryEntry.swift in Sources */,
 				FACE00000000000000000010 /* AppStore.swift in Sources */,
 				FACE00000000000000000012 /* Persistence.swift in Sources */,
+				FACE00000000000000000071 /* OnboardingView.swift in Sources */,
+				FACE00000000000000000073 /* ReminderScheduler.swift in Sources */,
 				FACE00000000000000000014 /* Theme.swift in Sources */,
 				FACE00000000000000000016 /* SectionHeader.swift in Sources */,
 				FACE00000000000000000018 /* AreaTile.swift in Sources */,
