@@ -51,7 +51,6 @@ struct RoutineDetailView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .padding(.top, 40)
     }
 
     private func metaRow(routine: Routine) -> some View {
@@ -78,10 +77,9 @@ struct RoutineDetailView: View {
 
     private func stepRow(routine: Routine, exercise: Exercise, index: Int) -> some View {
         let duration = store.duration(for: routine, exerciseIndex: index)
-        let area = Areas.area(exercise.area)
         return HStack(spacing: 12) {
             ZStack(alignment: .topTrailing) {
-                Image(area.exerciseImage)
+                Image(RoutineCatalog.exerciseImage(for: exercise))
                     .resizable()
                     .scaledToFill()
                     .frame(width: 34, height: 34)

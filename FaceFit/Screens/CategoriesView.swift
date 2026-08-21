@@ -36,7 +36,7 @@ struct CategoriesView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.top, 58)
+            .padding(.top, 8)
             .padding(.bottom, 108)
         }
         .background(Theme.background)

@@ -17,22 +17,58 @@ struct PlayerView: View {
             Spacer(minLength: 0)
             ring
             VStack(spacing: 2) {
-                HStack(spacing: 7) {
-                    Text(currentExercise?.name ?? "")
+                if store.resting {
+                    Text("Rest")
                         .font(Theme.sans(19, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
-                    ZStack {
-                        Circle().strokeBorder(Theme.text40, lineWidth: 1)
-                        Text("i").font(Theme.mono(9, weight: .medium)).foregroundStyle(Theme.text60)
+                        .padding(.top, 24)
+
+                    Text("Breathe in through your nose, out slowly through your mouth")
+                        .font(Theme.sans(12))
+                        .foregroundStyle(Theme.text60)
+                        .multilineTextAlignment(.center)
+                        .padding(.top, 8)
+                        .padding(.horizontal, 48)
+                } else {
+                    HStack(spacing: 7) {
+                        Text(currentExercise?.name ?? "")
+                            .font(Theme.sans(19, weight: .bold))
+                            .foregroundStyle(Theme.textPrimary)
+                        ZStack {
+                            Circle().strokeBorder(Theme.text40, lineWidth: 1)
+                            Text("i").font(Theme.mono(9, weight: .medium)).foregroundStyle(Theme.text60)
+                        }
+                        .frame(width: 15, height: 15)
                     }
-                    .frame(width: 15, height: 15)
+                    .padding(.top, 24)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(Array((currentExercise?.steps ?? []).enumerated()), id: \.offset) { i, step in
+                            Text("\(i + 1). \(step)")
+                                .font(Theme.sans(12))
+                                .foregroundStyle(Theme.text60)
+                        }
+                        Text(currentExercise?.cue ?? "")
+                            .font(Theme.sans(11.5))
+                            .foregroundStyle(Theme.text42)
+                            .padding(.top, 4)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 10)
+                    .padding(.horizontal, 40)
                 }
-                .padding(.top, 34)
 
                 Text(clockLabel)
                     .font(Theme.mono(34, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                    .padding(.top, 36)
+                    .padding(.top, 14)
+
+                if !store.resting, let reps = currentExercise?.reps {
+                    Text(reps)
+                        .font(Theme.sans(11.5))
+                        .foregroundStyle(Theme.text60)
+                        .padding(.top, 4)
+                }
 
                 Text(nextExercise != nil ? "Next: \(nextExercise!.name)" : "Last exercise")
                     .font(Theme.sans(11.5))
@@ -42,7 +78,7 @@ struct PlayerView: View {
             Spacer(minLength: 0)
             controls
         }
-        .padding(.top, 52)
+        .padding(.top, 8)
         .background(Theme.background)
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
@@ -67,9 +103,11 @@ struct PlayerView: View {
 
     private var ring: some View {
         let dur = currentExercise?.baseDuration ?? 1
-        let effectiveDur = routine.map { store.duration(for: $0, exerciseIndex: store.stepIndex) } ?? dur
+        let effectiveDur = store.resting
+            ? RoutineCatalog.restSeconds
+            : routine.map { store.duration(for: $0, exerciseIndex: store.stepIndex) } ?? dur
         let elapsed = effectiveDur > 0 ? min(1, max(0, 1 - Double(store.remaining) / Double(effectiveDur))) : 0
-        let image = currentExercise.map { Areas.area($0.area).exerciseImage } ?? "exercise-forehead"
+        let image = currentExercise.map(RoutineCatalog.exerciseImage(for:)) ?? "exercise-forehead"
 
         return ZStack {
             Circle()

@@ -45,7 +45,7 @@ struct AreaListView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.top, 58)
+            .padding(.top, 8)
             .padding(.bottom, 40)
         }
         .background(Theme.background)

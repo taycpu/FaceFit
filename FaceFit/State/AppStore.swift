@@ -37,6 +37,7 @@ final class AppStore: ObservableObject {
     @Published var stepIndex = 0
     @Published var remaining = 30
     @Published var playing = true
+    @Published var resting = false
 
     @Published var showPaywall = false
     @Published var showOnboarding: Bool
@@ -214,6 +215,7 @@ final class AppStore: ObservableObject {
         guard let routine = currentRoutine, !routine.exercises.isEmpty else { return }
         navStack.append(screen)
         stepIndex = 0
+        resting = false
         remaining = duration(for: routine, exerciseIndex: 0)
         playing = true
         screen = .player
@@ -223,12 +225,14 @@ final class AppStore: ObservableObject {
 
     func prevStep() {
         guard let routine = currentRoutine else { return }
+        resting = false
         stepIndex = max(0, stepIndex - 1)
         remaining = duration(for: routine, exerciseIndex: stepIndex)
     }
 
     func nextStep() {
         guard let routine = currentRoutine else { return }
+        resting = false
         if stepIndex + 1 < routine.exercises.count {
             stepIndex += 1
             remaining = duration(for: routine, exerciseIndex: stepIndex)
@@ -241,6 +245,7 @@ final class AppStore: ObservableObject {
         guard let routine = currentRoutine else { return }
         let area = Areas.area(routine.area)
         let seconds = routine.exercises.indices.reduce(0) { $0 + duration(for: routine, exerciseIndex: $1) }
+            + RoutineCatalog.restSeconds * max(0, routine.exercises.count - 1)
         let entry = HistoryEntry(
             routineId: routine.id, name: routine.name, minutes: max(1, seconds / 60),
             area: area.id, code: area.code
@@ -259,9 +264,13 @@ final class AppStore: ObservableObject {
             remaining -= 1
             return
         }
-        if stepIndex + 1 < routine.exercises.count {
+        if resting {
+            resting = false
             stepIndex += 1
             remaining = duration(for: routine, exerciseIndex: stepIndex)
+        } else if stepIndex + 1 < routine.exercises.count {
+            resting = true
+            remaining = RoutineCatalog.restSeconds
         } else {
             finish()
         }

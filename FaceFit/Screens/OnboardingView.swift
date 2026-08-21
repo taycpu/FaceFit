@@ -16,14 +16,17 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             TabView(selection: $page) {
                 introPage(
+                    image: "onboarding-1",
                     title: "Feel great with just\n5 minutes a day",
                     text: "Short, guided face-yoga routines that lift, tone, and relax — no equipment, no appointments."
                 )
                 .tag(0)
 
                 introPage(
+                    image: "onboarding-2",
                     title: "How it works",
-                    text: "Pick a routine, follow the step timer, and track your streak on the dashboard."
+                    text: "Pick a routine, follow the step timer, and track your streak on the dashboard.",
+                    caption: "Go gently — skip or consult a professional if you've had recent Botox or filler, have an active skin condition, or a neck injury."
                 )
                 .tag(1)
 
@@ -64,9 +67,14 @@ struct OnboardingView: View {
 
     // MARK: - Pages
 
-    private func introPage(title: String, text: String) -> some View {
+    private func introPage(image: String, title: String, text: String, caption: String? = nil) -> some View {
         VStack(spacing: 18) {
             Spacer()
+            Image(image)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 240, height: 240)
+                .accessibilityHidden(true)
             Text(title)
                 .font(Theme.sans(24, weight: .bold))
                 .foregroundStyle(Theme.textPrimary)
@@ -78,6 +86,14 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .lineSpacing(4)
                 .padding(.horizontal, 36)
+            if let caption {
+                Text(caption)
+                    .font(Theme.sans(11))
+                    .foregroundStyle(Theme.text50)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(3)
+                    .padding(.horizontal, 40)
+            }
             Spacer()
         }
     }
